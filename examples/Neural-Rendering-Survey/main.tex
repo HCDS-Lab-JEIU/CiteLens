@@ -1,0 +1,30 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage{hyperref}
+
+\title{Real-Time Neural and Explicit 3D Scene Representations: A Compact Survey}
+\author{HCDS Lab Open Example}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Real-time novel view synthesis and surface reconstruction have advanced rapidly through implicit neural radiance fields and explicit primitive-based rendering. In this open example manuscript, we review how positional encoding, multi-resolution hash grids, and anisotropic 3D Gaussians trade off memory footprint, training speed, and rendering throughput, and compare them against classical implicit surface reconstruction.
+\end{abstract}
+
+\section{Introduction}
+High-fidelity 3D scene reconstruction from calibrated multi-view photographs is a foundational problem in computer graphics and vision. Classical surface extraction techniques reconstruct watertight meshes directly from oriented point clouds \cite{kazhdan2006poisson}, whereas modern differentiable rendering optimizes continuous volumetric fields directly from images \cite{mildenhall2020nerf}.
+
+\section{Related Work}
+\subsection{Neural Radiance Fields and Acceleration}
+NeRF \cite{mildenhall2020nerf} represents scenes with a coordinate-based multilayer perceptron queried along camera rays, achieving photorealistic view synthesis at the cost of slow training and inference. To eliminate the multilayer perceptron bottleneck, Instant-NGP \cite{muller2022instant} introduces a multiresolution hash encoding that reduces training time from hours to seconds.
+
+\subsection{Explicit Gaussian Primitives}
+Rather than dense ray marching through neural networks, 3D Gaussian Splatting \cite{kerbl20233dgs} optimizes anisotropic 3D Gaussians paired with a fast tile-based visibility-aware rasterizer, enabling real-time 1080p rendering. Meanwhile, global attention architectures \cite{vaswani2017attention} increasingly serve as feed-forward backbones for generalizable 3D reconstruction.
+
+\section{Discussion}
+While explicit splatting \cite{kerbl20233dgs} excels at real-time rendering speed compared to volumetric sampling \cite{mildenhall2020nerf}, extracting clean manifold geometry still benefits from surface-oriented priors inspired by classical reconstruction \cite{kazhdan2006poisson}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

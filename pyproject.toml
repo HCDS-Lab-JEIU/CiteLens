@@ -1,0 +1,14 @@
+[project]
+name = "citelens"
+version = "0.1.0"
+description = "LaTeX Reference Manager & Grounded Smart Paper Reader (PyQt6)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "PyQt6>=6.7.0",
+    "PyMuPDF>=1.24.0",
+    "requests>=2.32.0",
+]
+
+[project.scripts]
+citelens = "app:main"
